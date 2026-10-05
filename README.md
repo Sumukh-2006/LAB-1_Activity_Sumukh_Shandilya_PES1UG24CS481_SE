@@ -36,9 +36,11 @@ This repository contains the submissions for the first three Software Engineerin
 │   ├── Sumukh Shandilya_PES1UG24CS481_Bug Report.pdf
 │   ├── Sumukh Shandilya_PES1UG24CS481_Kanban.pdf
 │   └── Sumukh Shandilya_PES1UG24CS481_Scrum.pdf
+│   ├── README.md
 └── Lab-3/
     ├── Centralized_Audit_Trail_Architecture_Justification.pdf
     └── Lab_3_Component_Diagram.drawio.png
+    ├── README.md
 ```
 
 ## Lab-1 — Requirements Engineering and UML Use-Case Modelling
