@@ -23,7 +23,7 @@ In short, the project focuses on building an audit platform that is:
 
 ## Repository Contents
 
-This repository contains the submissions for the first three Software Engineering laboratory exercises. Each lab develops a different part of the system design, progressing from requirements analysis to process planning and software architecture.
+This repository contains the submissions for Software Engineering laboratory exercises (Lab-1 through Lab-4). Each lab develops a different aspect of software engineering, progressing from requirements engineering and agile project planning to system architecture and AI-assisted implementation.
 
 ```text
 .
@@ -33,14 +33,32 @@ This repository contains the submissions for the first three Software Engineerin
 │   ├── README.md
 │   └── uml_diagram.png
 ├── Lab-2/
+│   ├── README.md
 │   ├── Sumukh Shandilya_PES1UG24CS481_Bug Report.pdf
 │   ├── Sumukh Shandilya_PES1UG24CS481_Kanban.pdf
 │   └── Sumukh Shandilya_PES1UG24CS481_Scrum.pdf
-│   ├── README.md
-└── Lab-3/
-    ├── Centralized_Audit_Trail_Architecture_Justification.pdf
-    └── Lab_3_Component_Diagram.drawio.png
-    ├── README.md
+├── Lab-3/
+│   ├── Centralized_Audit_Trail_Architecture_Justification.pdf
+│   ├── Lab_3_Component_Diagram.drawio.png
+│   └── README.md
+└── Lab-4/
+    ├── 50_traffic-escape/
+    │   ├── game/
+    │   │   ├── __init__.py
+    │   │   ├── game_engine.py
+    │   │   ├── highscores.py
+    │   │   ├── log.py
+    │   │   ├── player.py
+    │   │   └── traffic.py
+    │   ├── .gitignore
+    │   ├── highscores.json
+    │   ├── main.py
+    │   └── requirements.txt
+    ├── AFTER.mov
+    ├── BEFORE.mov
+    ├── CHAT_HISTORY.md
+    ├── Lab_4_VibeCoding_Student_handout.pdf
+    └── README.md
 ```
 
 ## Lab-1 — Requirements Engineering and UML Use-Case Modelling
@@ -80,6 +98,9 @@ The `Lab-2` folder contains the project-management and quality-assurance artefac
 - **`Sumukh Shandilya_PES1UG24CS481_Bug Report.pdf`**  
   The bug-reporting artefact. It demonstrates how defects or issues related to the system are documented so that they can be reproduced, prioritized, assigned, and resolved systematically.
 
+- **`README.md`**  
+  A folder-level explanation of the Lab-2 work and Agile artifacts.
+
 ### Main focus
 
 Lab-2 answers the question: **How should the work be organized, tracked, and improved while the system is being developed?** The Scrum and Kanban documents describe complementary Agile planning approaches, while the bug report demonstrates a structured process for recording software defects.
@@ -96,26 +117,66 @@ The `Lab-3` folder moves from requirements and project planning to the high-leve
 - **`Lab_3_Component_Diagram.drawio.png`**  
   The component diagram for the proposed architecture. It provides a visual view of the major software components and their relationships, showing how the system can be divided into manageable modules.
 
+- **`README.md`**  
+  A folder-level explanation of the Lab-3 architecture justification and component model.
+
 ### Main focus
 
 Lab-3 answers the question: **How should the system be structured internally so that it can meet the requirements?** The architecture work translates the earlier requirements into components, responsibilities, interfaces, and communication paths for the audit-trail platform.
 
+## Lab-4 — AI-Assisted VibeCoding (Frogger Game: Traffic Escape)
+
+The `Lab-4` folder contains the AI-assisted pair programming ("VibeCoding") implementation and audit report for fixing and enhancing an arcade game codebase (`50_traffic-escape`).
+
+### Files & Components
+
+- **`50_traffic-escape/`**  
+  The complete Pygame project codebase containing bug fixes and the implementation of all four required features:
+  - **`game/game_engine.py`**: Core game loop, collision handling, rendering, dynamic day/night lighting cycle, and HUD.
+  - **`game/player.py`**: Player movement mechanics, lane-centering physics, screen boundary clamping, and 3-life management with invulnerability states.
+  - **`game/traffic.py`**: Multi-lane vehicle generation with speed and directional attributes, excluding safe zones.
+  - **`game/log.py`**: Moving timber log / raft mechanics enabling safe passage through the river canal.
+  - **`game/highscores.py`**: Persistent top 5 high score manager reading from and writing to `highscores.json`.
+  - **`main.py`**: Game entry point and window initialization.
+  - **`requirements.txt`**: Project dependencies (`pygame`).
+
+- **`Lab_4_VibeCoding_Student_handout.pdf`**  
+  The official laboratory handout describing the objective, methodology, iterative AI prompting workflow, and assignment deliverables.
+
+- **`BEFORE.mov`**  
+  Screen recording documenting the initial broken state of the starter code (severe lane misalignment, control freezing on lane hops, unbounded off-screen movement, and instant termination on hit).
+
+- **`AFTER.mov`**  
+  Screen recording demonstrating the fully repaired and feature-complete game (3-lives system with camera shake, safe river raft hopping, top 5 high score leaderboard, and 30s day/night headlights cycle).
+
+- **`CHAT_HISTORY.md`**  
+  The full AI pair-programming chat transcript detailing all user prompts, model responses, and iterations used during the vibe coding session.
+
+- **`README.md`**  
+  The detailed Lab-4 report providing an in-depth root cause analysis of original bugs, folder structure, feature architecture specifications, control schemes, headless validation tests, and local run instructions.
+
+### Main focus
+
+Lab-4 answers the question: **How can modern AI-assisted engineering ("VibeCoding") be leveraged to rapidly diagnose architectural flaws, resolve critical bugs, and implement complex gameplay mechanics in under 3–4 prompting iterations?**
+
 ## Overall Progression
 
-The three labs form a design progression:
+The four labs form an end-to-end software engineering progression:
 
 1. **Lab-1 — Requirements:** identifies the problem, stakeholders, system behavior, and acceptance criteria.
-2. **Lab-2 — Agile process:** shows how development work and defects can be planned, tracked, and managed.
+2. **Lab-2 — Agile process:** shows how development work and defects can be planned, tracked, and managed using Scrum and Kanban.
 3. **Lab-3 — Architecture:** maps the requirements to a component-level software design and justifies the architectural choices.
+4. **Lab-4 — AI-Assisted Implementation:** applies modern AI pair-programming and vibe coding to diagnose, debug, and implement functional software systems with automated validation and iterative refinement.
 
-Together, the artefacts describe the Centralized Audit Trail Compliance Engine from three complementary perspectives: **what the system must do, how the work is managed, and how the system is organized technically**.
+Together, the artefacts describe software engineering across the entire lifecycle: **what the system must do, how development is organized, how architecture is structured, and how implementation and debugging are accelerated through AI-assisted workflows**.
 
 ## How to Review the Repository
 
 1. Start with `Lab-1/Lab1_Problem50_Deliverables.pdf` to understand the requirements and use cases.
 2. Review the Scrum, Kanban, and bug-report documents in `Lab-2/` to understand the development and quality process.
-3. Finish with `Lab-3/Centralized_Audit_Trail_Architecture_Justification.pdf` and `Lab-3/Lab_3_Component_Diagram.drawio.png` to understand the proposed architecture.
-4. Use the folder-level `Lab-1/README.md` for a focused explanation of the requirements-engineering submission.
+3. Examine `Lab-3/Centralized_Audit_Trail_Architecture_Justification.pdf` and `Lab-3/Lab_3_Component_Diagram.drawio.png` to understand the proposed architecture.
+4. Review `Lab-4/README.md` alongside `Lab-4/BEFORE.mov` and `Lab-4/AFTER.mov` to inspect the AI-assisted debugging and feature implementation, and inspect the runnable Pygame game in `Lab-4/50_traffic-escape/`.
+5. Use the folder-level `README.md` files in each `Lab-*/` directory for focused explanations of each respective submission.
 
 ## Author
 
