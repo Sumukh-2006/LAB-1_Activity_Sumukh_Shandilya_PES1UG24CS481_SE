@@ -23,7 +23,7 @@ In short, the project focuses on building an audit platform that is:
 
 ## Repository Contents
 
-This repository contains the submissions for Software Engineering laboratory exercises (Lab-1 through Lab-4). Each lab develops a different aspect of software engineering, progressing from requirements engineering and agile project planning to system architecture and AI-assisted implementation.
+This repository contains the submissions for Software Engineering laboratory exercises (Lab-1 through Lab-5). Each lab develops a different aspect of software engineering, progressing from requirements engineering and agile project planning to system architecture, AI-assisted implementation, and static code analysis & verification.
 
 ```text
 .
@@ -41,24 +41,46 @@ This repository contains the submissions for Software Engineering laboratory exe
 │   ├── Centralized_Audit_Trail_Architecture_Justification.pdf
 │   ├── Lab_3_Component_Diagram.drawio.png
 │   └── README.md
-└── Lab-4/
-    ├── 50_traffic-escape/
-    │   ├── game/
-    │   │   ├── __init__.py
-    │   │   ├── game_engine.py
-    │   │   ├── highscores.py
-    │   │   ├── log.py
-    │   │   ├── player.py
-    │   │   └── traffic.py
-    │   ├── .gitignore
-    │   ├── highscores.json
-    │   ├── main.py
-    │   └── requirements.txt
-    ├── AFTER.mov
-    ├── BEFORE.mov
-    ├── CHAT_HISTORY.md
-    ├── Lab_4_VibeCoding_Student_handout.pdf
-    └── README.md
+├── Lab-4/
+│   ├── 50_traffic-escape/
+│   │   ├── game/
+│   │   │   ├── __init__.py
+│   │   │   ├── game_engine.py
+│   │   │   ├── highscores.py
+│   │   │   ├── log.py
+│   │   │   ├── player.py
+│   │   │   └── traffic.py
+│   │   ├── .gitignore
+│   │   ├── highscores.json
+│   │   ├── main.py
+│   │   └── requirements.txt
+│   ├── AFTER.mov
+│   ├── BEFORE.mov
+│   ├── CHAT_HISTORY.md
+│   ├── Lab_4_VibeCoding_Student_handout.pdf
+│   └── README.md
+└── Lab-5/
+    ├── docs/
+    │   └── Lab_5_Static_Code_Analysis_Student_handout.pdf
+    ├── reports/
+    │   ├── after/
+    │   │   ├── bandit_report_after.txt
+    │   │   ├── flake8_report_after.txt
+    │   │   └── pylint_report_after.txt
+    │   └── before/
+    │       ├── bandit_report_before.txt
+    │       ├── flake8_report_before.txt
+    │       └── pylint_report_before.txt
+    ├── scripts/
+    │   └── generate_pdf_report.py
+    ├── bandit_report.txt
+    ├── flake8_report.txt
+    ├── issues.md
+    ├── Lab5_Static_Code_Analysis_Report_PES1UG24CS481.pdf
+    ├── loan_calculator.py
+    ├── pylint_report.txt
+    ├── README.md
+    └── reflection.md
 ```
 
 ## Lab-1 — Requirements Engineering and UML Use-Case Modelling
@@ -159,16 +181,62 @@ The `Lab-4` folder contains the AI-assisted pair programming ("VibeCoding") impl
 
 Lab-4 answers the question: **How can modern AI-assisted engineering ("VibeCoding") be leveraged to rapidly diagnose architectural flaws, resolve critical bugs, and implement complex gameplay mechanics in under 3–4 prompting iterations?**
 
+## Lab-5 — Static Code Analysis, Security Auditing, and Verification (Loan Calculator)
+
+The `Lab-5` folder contains the static code analysis, security hardening, PEP 8 compliance, and semantic verification assessment for a financial loan processing application (`loan_calculator.py`).
+
+### Files & Components
+
+- **`loan_calculator.py`**  
+  The refactored, fully cleaned, and hardened Python script. It achieves a perfect **10.00/10** score on Pylint, resolves mutable default arguments, corrects domain calculation logic (monthly rate exponentiation vs. division), eliminates security flaws, and preserves backward-compatible function aliases.
+
+- **`issues.md`**  
+  An exhaustive issue breakdown documenting all 15 static analysis defects identified across Bandit, Flake8, and Pylint. Each entry includes tool identification, rule codes (e.g., B301, B304, E501, W0102), severity, root causes, line numbers, and concrete remediation steps.
+
+- **`reflection.md`**  
+  A detailed analytical paper addressing key software quality engineering questions: tool specializations and trade-offs, security vulnerability triage and prioritization, automated CI/CD pipeline integration, and fundamental theoretical limitations of static analysis (halting problem, false positives/negatives).
+
+- **`Lab5_Static_Code_Analysis_Report_PES1UG24CS481.pdf`**  
+  The official academic laboratory report submitted for evaluation. It provides the executive summary, methodology, tool comparison matrix, before/after scorecards, and git commit history.
+
+- **`bandit_report.txt`**  
+  Final Bandit security audit report confirming **0 issues** across all severity levels (High/Medium/Low).
+
+- **`flake8_report.txt`**  
+  Final Flake8 linter report verifying clean PEP 8 compliance with **0 warnings or errors**.
+
+- **`pylint_report.txt`**  
+  Final Pylint code quality report confirming an unblemished **10.00 / 10.00** rating (+4.83 improvement over baseline).
+
+- **`reports/`**  
+  Directory containing baseline and post-remediation audit logs:
+  - `reports/before/`: Baseline reports documenting 8 Bandit vulnerabilities, 22 Flake8 violations, and a 5.17/10 Pylint score.
+  - `reports/after/`: Clean verification logs corresponding to each phase.
+
+- **`scripts/generate_pdf_report.py`**  
+  Automated ReportLab PDF generation script used to compile the academic submission report.
+
+- **`docs/Lab_5_Static_Code_Analysis_Student_handout.pdf`**  
+  The official laboratory handout detailing the problem statement, tools, constraints, and deliverable specifications.
+
+- **`README.md`**  
+  The folder-level documentation providing an executive summary, scorecard table, run instructions, and commit log.
+
+### Main focus
+
+Lab-5 answers the question: **How can automated static analysis tools (Bandit for security, Flake8 for style, and Pylint for code quality) be integrated into the engineering lifecycle to detect vulnerabilities, eliminate technical debt, enforce compliance, and verify software reliability without running code?**
+
 ## Overall Progression
 
-The four labs form an end-to-end software engineering progression:
+The five labs form an end-to-end software engineering progression:
 
 1. **Lab-1 — Requirements:** identifies the problem, stakeholders, system behavior, and acceptance criteria.
 2. **Lab-2 — Agile process:** shows how development work and defects can be planned, tracked, and managed using Scrum and Kanban.
 3. **Lab-3 — Architecture:** maps the requirements to a component-level software design and justifies the architectural choices.
 4. **Lab-4 — AI-Assisted Implementation:** applies modern AI pair-programming and vibe coding to diagnose, debug, and implement functional software systems with automated validation and iterative refinement.
+5. **Lab-5 — Static Analysis & Quality Hardening:** applies automated security scanning (Bandit), PEP 8 style enforcement (Flake8), and semantic code inspection (Pylint) to eliminate vulnerabilities, code smells, and logic flaws for production-grade reliability.
 
-Together, the artefacts describe software engineering across the entire lifecycle: **what the system must do, how development is organized, how architecture is structured, and how implementation and debugging are accelerated through AI-assisted workflows**.
+Together, the artefacts describe software engineering across the entire lifecycle: **what the system must do, how development is organized, how architecture is structured, how implementation and debugging are accelerated through AI-assisted workflows, and how software is audited, hardened, and verified for compliance and quality through static analysis**.
 
 ## How to Review the Repository
 
@@ -176,7 +244,8 @@ Together, the artefacts describe software engineering across the entire lifecycl
 2. Review the Scrum, Kanban, and bug-report documents in `Lab-2/` to understand the development and quality process.
 3. Examine `Lab-3/Centralized_Audit_Trail_Architecture_Justification.pdf` and `Lab-3/Lab_3_Component_Diagram.drawio.png` to understand the proposed architecture.
 4. Review `Lab-4/README.md` alongside `Lab-4/BEFORE.mov` and `Lab-4/AFTER.mov` to inspect the AI-assisted debugging and feature implementation, and inspect the runnable Pygame game in `Lab-4/50_traffic-escape/`.
-5. Use the folder-level `README.md` files in each `Lab-*/` directory for focused explanations of each respective submission.
+5. Examine `Lab-5/README.md` and `Lab-5/Lab5_Static_Code_Analysis_Report_PES1UG24CS481.pdf` to inspect the static code analysis scorecard (0 Bandit issues, 0 Flake8 violations, 10.00/10 Pylint score), alongside `Lab-5/loan_calculator.py`, `Lab-5/issues.md`, and `Lab-5/reflection.md`.
+6. Use the folder-level `README.md` files in each `Lab-*/` directory for focused explanations of each respective submission.
 
 ## Author
 
