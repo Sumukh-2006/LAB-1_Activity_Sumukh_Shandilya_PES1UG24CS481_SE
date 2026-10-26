@@ -1,8 +1,8 @@
-# Lab 5: Static Code Analysis — Loan Eligibility & EMI Calculator
+# Lab 5: README
 
 **Student Name:** Sumukh Shandilya  
 **SRN:** PES1UG24CS481  
-**Course:** Software Engineering (UE23CS351AA) — Lab 5  
+**Course:** Software Engineering (UE23CS351AA) — Lab 5 (Static Code Analysis — Loan Eligibility & EMI Calculator)
 **Institution:** PES University, Department of Computer Science & Engineering  
 
 ---
