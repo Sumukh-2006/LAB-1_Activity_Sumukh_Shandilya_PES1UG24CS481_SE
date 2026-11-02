@@ -45,8 +45,7 @@ This repository contains the completed static code analysis laboratory assessmen
 │       └── pylint_report_after.txt                 # Final Pylint report (10.00/10)
 ├── docs/                                           # Handout and reference materials
 │   └── Lab_5_Static_Code_Analysis_Student_handout.pdf
-└── scripts/                                        # Utility scripts
-    └── generate_pdf_report.py                      # PDF report generator script (ReportLab)
+ator script (ReportLab)
 ```
 
 ---

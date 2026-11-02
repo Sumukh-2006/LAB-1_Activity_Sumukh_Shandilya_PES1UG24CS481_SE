@@ -71,8 +71,6 @@ This repository contains the submissions for Software Engineering laboratory exe
 │   │       ├── bandit_report_before.txt
 │   │       ├── flake8_report_before.txt
 │   │       └── pylint_report_before.txt
-│   ├── scripts/
-│   │   └── generate_pdf_report.py
 │   ├── bandit_report.txt
 │   ├── flake8_report.txt
 │   ├── issues.md
@@ -231,8 +229,6 @@ The `Lab-5` folder contains the static code analysis, security hardening, PEP 8 
   - `reports/before/`: Baseline reports documenting 8 Bandit vulnerabilities, 22 Flake8 violations, and a 5.17/10 Pylint score.
   - `reports/after/`: Clean verification logs corresponding to each phase.
 
-- **`scripts/generate_pdf_report.py`**  
-  Automated ReportLab PDF generation script used to compile the academic submission report.
 
 - **`docs/Lab_5_Static_Code_Analysis_Student_handout.pdf`**  
   The official laboratory handout detailing the problem statement, tools, constraints, and deliverable specifications.
