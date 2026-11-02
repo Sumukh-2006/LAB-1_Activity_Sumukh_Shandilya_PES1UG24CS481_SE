@@ -23,7 +23,7 @@ In short, the project focuses on building an audit platform that is:
 
 ## Repository Contents
 
-This repository contains the submissions for Software Engineering laboratory exercises (Lab-1 through Lab-5). Each lab develops a different aspect of software engineering, progressing from requirements engineering and agile project planning to system architecture, AI-assisted implementation, and static code analysis & verification.
+This repository contains the submissions for Software Engineering laboratory exercises (Lab-1 through Lab-6). Each lab develops a different aspect of software engineering, progressing from requirements engineering and agile project planning to system architecture, AI-assisted implementation, static code analysis & verification, and dynamic test coverage analysis (code & branch coverage).
 
 ```text
 .
@@ -59,28 +59,46 @@ This repository contains the submissions for Software Engineering laboratory exe
 │   ├── CHAT_HISTORY.md
 │   ├── Lab_4_VibeCoding_Student_handout.pdf
 │   └── README.md
-└── Lab-5/
+├── Lab-5/
+│   ├── docs/
+│   │   └── Lab_5_Static_Code_Analysis_Student_handout.pdf
+│   ├── reports/
+│   │   ├── after/
+│   │   │   ├── bandit_report_after.txt
+│   │   │   ├── flake8_report_after.txt
+│   │   │   └── pylint_report_after.txt
+│   │   └── before/
+│   │       ├── bandit_report_before.txt
+│   │       ├── flake8_report_before.txt
+│   │       └── pylint_report_before.txt
+│   ├── scripts/
+│   │   └── generate_pdf_report.py
+│   ├── bandit_report.txt
+│   ├── flake8_report.txt
+│   ├── issues.md
+│   ├── Lab5_Static_Code_Analysis_Report_PES1UG24CS481.pdf
+│   ├── loan_calculator.py
+│   ├── pylint_report.txt
+│   ├── README.md
+│   └── reflection.md
+└── Lab-6/
     ├── docs/
-    │   └── Lab_5_Static_Code_Analysis_Student_handout.pdf
-    ├── reports/
-    │   ├── after/
-    │   │   ├── bandit_report_after.txt
-    │   │   ├── flake8_report_after.txt
-    │   │   └── pylint_report_after.txt
-    │   └── before/
-    │       ├── bandit_report_before.txt
-    │       ├── flake8_report_before.txt
-    │       └── pylint_report_before.txt
-    ├── scripts/
-    │   └── generate_pdf_report.py
-    ├── bandit_report.txt
-    ├── flake8_report.txt
-    ├── issues.md
-    ├── Lab5_Static_Code_Analysis_Report_PES1UG24CS481.pdf
-    ├── loan_calculator.py
-    ├── pylint_report.txt
-    ├── README.md
-    └── reflection.md
+    │   ├── Lab_6_Code&BranchCoverage_Student_Handout.docx (1).pdf
+    │   └── Lab6_Code_Branch_Coverage_Report_PES1UG24CS481.pdf
+    ├── LAB6/
+    │   ├── screenshots/
+    │   │   ├── branch_coverage.png
+    │   │   ├── code_coverage.png
+    │   │   └── initial_coverage.png
+    │   ├── BranchCoverageTest_income_tax.py
+    │   ├── BranchCoverageTest_income_tax_application.py
+    │   ├── CodeCoverageTest_income_tax.py
+    │   ├── CodeCoverageTest_income_tax_application.py
+    │   ├── income_tax.py
+    │   ├── Lab6_Code_Branch_Coverage_Report_PES1UG24CS481.pdf
+    │   ├── README.md
+    │   └── test_income_tax.py
+    └── README.md
 ```
 
 ## Lab-1 — Requirements Engineering and UML Use-Case Modelling
@@ -226,17 +244,60 @@ The `Lab-5` folder contains the static code analysis, security hardening, PEP 8 
 
 Lab-5 answers the question: **How can automated static analysis tools (Bandit for security, Flake8 for style, and Pylint for code quality) be integrated into the engineering lifecycle to detect vulnerabilities, eliminate technical debt, enforce compliance, and verify software reliability without running code?**
 
+## Lab-6 — Code and Branch Coverage Analysis (Income Tax Module)
+
+The `Lab-6` folder contains the dynamic testing, statement (line) coverage measurement, and exhaustive branch coverage analysis for an Indian income tax calculation module (`income_tax.py`) using `coverage.py` and `pytest`.
+
+### Files & Components
+
+- **`LAB6/income_tax.py`**  
+  The core business logic under test, implementing `taxable_income` (handling standard deductions and old-regime investment caps), `tax_due` (multi-tier age slabs: general citizen, senior citizen, super senior citizen), and `refund_status` (surplus refund, late filing deficit penalty, and settled states).
+
+- **`LAB6/CodeCoverageTest_income_tax.py` (and alias `CodeCoverageTest_income_tax_application.py`)**  
+  The dedicated statement coverage test suite containing 12 unit tests. It achieves **95% statement (line) coverage** (37/39 statements), fulfilling the $\ge 90\%$ requirement while intentionally leaving edge branches unexercised to empirically prove the limitations of pure line coverage.
+
+- **`LAB6/BranchCoverageTest_income_tax.py` (and alias `BranchCoverageTest_income_tax_application.py`)**  
+  The complete branch coverage test suite containing 30 comprehensive unit tests. It achieves **100% statement coverage (39/39 statements)** and **100% branch coverage (28/28 branches, 0 missing)**, systematically evaluating every conditional branch to both `True` and `False` alongside thorough Boundary Value Analysis (BVA).
+
+- **`LAB6/test_income_tax.py`**  
+  The consolidated test suite configured for standard `pytest -v` execution, verifying that all 30 tests pass.
+
+- **`LAB6/screenshots/`**  
+  Verification screenshots rendered matching macOS Terminal default ("Basic" white profile, Menlo monospace font, traffic light controls):
+  - `initial_coverage_mac_terminal.png`: Starter baseline execution documenting 38% line coverage and 33% branch coverage.
+  - `code_coverage_mac_terminal.png`: Code coverage milestone documenting 95% line coverage (37/39 statements).
+  - `branch_coverage_mac_terminal.png`: Branch coverage milestone documenting 100% statement and 100% branch coverage.
+
+- **`Lab6_Code_Branch_Coverage_Report_PES1UG24CS481.pdf`**  
+  Formal 5-page academic laboratory report conforming strictly to PES University guidelines (monochrome styling, NumberedCanvas running headers/footers, BVA matrices, decision tables, terminal artifacts, and signature block).
+
+- **`scripts/`**  
+  Automation and reproducibility utilities:
+  - `generate_pdf_report.py`: Programmatic ReportLab script generating the official academic PDF.
+  - `generate_terminal_screenshots.py`: Pillow-based renderer producing authentic macOS Terminal capture figures.
+
+- **`docs/Lab_6_Code&BranchCoverage_Student_Handout.docx (1).pdf`**  
+  The official laboratory assignment handout specifying the problem description, requirements, and 10-mark evaluation rubric.
+
+- **`README.md` & `LAB6/README.md`**  
+  Folder-level documentation including an executive summary scorecard, system architecture flowchart, theoretical differentiation of coverage metrics, full 28-branch decision matrix, BVA table, and step-by-step reproduction guide.
+
+### Main focus
+
+Lab-6 answers the question: **How can dynamic test analysis tools (`pytest` and `coverage`) be utilized to expose the "false sense of security" inherent to statement coverage alone, and how do we design rigorous test suites using Boundary Value Analysis and Equivalence Partitioning to achieve 100% branch coverage across all execution paths?**
+
 ## Overall Progression
 
-The five labs form an end-to-end software engineering progression:
+The six labs form an end-to-end software engineering progression:
 
 1. **Lab-1 — Requirements:** identifies the problem, stakeholders, system behavior, and acceptance criteria.
 2. **Lab-2 — Agile process:** shows how development work and defects can be planned, tracked, and managed using Scrum and Kanban.
 3. **Lab-3 — Architecture:** maps the requirements to a component-level software design and justifies the architectural choices.
 4. **Lab-4 — AI-Assisted Implementation:** applies modern AI pair-programming and vibe coding to diagnose, debug, and implement functional software systems with automated validation and iterative refinement.
-5. **Lab-5 — Static Analysis & Quality Hardening:** applies automated security scanning (Bandit), PEP 8 style enforcement (Flake8), and semantic code inspection (Pylint) to eliminate vulnerabilities, code smells, and logic flaws for production-grade reliability.
+5. **Lab-5 — Static Analysis & Quality Hardening:** applies automated security scanning (Bandit), PEP 8 style enforcement (Flake8), and semantic code inspection (Pylint) to eliminate vulnerabilities, code smells, and logic flaws for production-grade reliability without code execution.
+6. **Lab-6 — Dynamic Test Coverage & Branch Verification:** measures and maximizes statement and branch coverage using `coverage` and `pytest`, demonstrating the critical distinction between line and branch coverage and achieving 100% branch coverage with boundary value analysis.
 
-Together, the artefacts describe software engineering across the entire lifecycle: **what the system must do, how development is organized, how architecture is structured, how implementation and debugging are accelerated through AI-assisted workflows, and how software is audited, hardened, and verified for compliance and quality through static analysis**.
+Together, the artefacts describe software engineering across the entire lifecycle: **what the system must do, how development is organized, how architecture is structured, how implementation and debugging are accelerated through AI-assisted workflows, how software is statically audited, hardened, and verified for compliance and quality without execution, and how dynamic test suites are engineered and measured to guarantee comprehensive statement and branch coverage**.
 
 ## How to Review the Repository
 
@@ -245,7 +306,8 @@ Together, the artefacts describe software engineering across the entire lifecycl
 3. Examine `Lab-3/Centralized_Audit_Trail_Architecture_Justification.pdf` and `Lab-3/Lab_3_Component_Diagram.drawio.png` to understand the proposed architecture.
 4. Review `Lab-4/README.md` alongside `Lab-4/BEFORE.mov` and `Lab-4/AFTER.mov` to inspect the AI-assisted debugging and feature implementation, and inspect the runnable Pygame game in `Lab-4/50_traffic-escape/`.
 5. Examine `Lab-5/README.md` and `Lab-5/Lab5_Static_Code_Analysis_Report_PES1UG24CS481.pdf` to inspect the static code analysis scorecard (0 Bandit issues, 0 Flake8 violations, 10.00/10 Pylint score), alongside `Lab-5/loan_calculator.py`, `Lab-5/issues.md`, and `Lab-5/reflection.md`.
-6. Use the folder-level `README.md` files in each `Lab-*/` directory for focused explanations of each respective submission.
+6. Examine `Lab-6/README.md` and `Lab-6/Lab6_Code_Branch_Coverage_Report_PES1UG24CS481.pdf` to review the dynamic test coverage scorecard (38% baseline → 95% line coverage → 100% branch coverage), test suites (`CodeCoverageTest_income_tax.py` and `BranchCoverageTest_income_tax.py`), and macOS terminal screenshots in `Lab-6/LAB6/screenshots/`.
+7. Use the folder-level `README.md` files in each `Lab-*/` directory for focused explanations of each respective submission.
 
 ## Author
 
