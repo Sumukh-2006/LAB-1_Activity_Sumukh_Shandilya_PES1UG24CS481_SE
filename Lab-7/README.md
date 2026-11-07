@@ -1,10 +1,9 @@
-# Lab 7: Fuzzing for Input Validation Bugs — Income Tax Parser
+# Lab 7: README - Fuzzing for Input Validation Bugs — Income Tax Parser
 
 **Student Name:** Sumukh Shandilya  
 **SRN:** PES1UG24CS481  
 **Course:** Software Engineering (UE23CS351AA) — Lab 7  
-**Semester / Section:** V Semester / Section 5H  
-**Department:** Department of Computer Science & Engineering, PES University  
+**Semester / Section:** V Semester, Section H   
 **Target Application:** `income_tax_parser.py` (Repository: `L6_L7_57_income_tax`)  
 
 ---
@@ -29,7 +28,6 @@ Through defensive programming, the functions were hardened against arbitrary inp
 
 ## 1. Laboratory Workflow & Terminal Screenshots
 
-All terminal screenshots were generated to strictly mock standard **macOS Terminal.app** settings ("Basic" light theme, native Menlo monospace typography, window controls, and standard macOS drop shadow).
 
 ### SS1: Execution of Buggy Module (`python income_tax_parser.py`)
 In the initial baseline run, canonical inputs (`abcde 1234f`, `Rs 12,50,000`, `250000-500000:5`) succeed, masking fragile assumptions about input structure.
@@ -135,7 +133,7 @@ By implementing input type sanitization (`isinstance` checks), explicit delimite
 Commit deliverables located in `LAB7/`:
 1. `income_tax_parser.py`: Fixed application script hardened against all inputs.
 2. `test_income_tax_parser.py`: Completed Hypothesis property-based fuzz tests.
-3. `PES1UG24CS481_Sumukh_Shandilya_LAB7.pdf` (and `SRN_NAME_LAB7.pdf`): Academic laboratory report with embedded terminal screenshots and reflection answers.
+3. `PES1UG24CS481_Sumukh_Shandilya_LAB7.pdf` 
 
 ### Reproduction Commands
 
@@ -149,7 +147,4 @@ python LAB7/income_tax_parser.py
 # 3. Run Hypothesis fuzz tests
 pytest LAB7/test_income_tax_parser.py
 
-# 4. Regenerate screenshots and PDF report
-python scripts/generate_terminal_screenshots.py
-python scripts/generate_pdf_report.py
 ```
