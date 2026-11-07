@@ -224,7 +224,7 @@ The `Lab-5` folder contains the static code analysis, security hardening, PEP 8 
   A detailed analytical paper addressing key software quality engineering questions: tool specializations and trade-offs, security vulnerability triage and prioritization, automated CI/CD pipeline integration, and fundamental theoretical limitations of static analysis (halting problem, false positives/negatives).
 
 - **`Lab5_Static_Code_Analysis_Report_PES1UG24CS481.pdf`**  
-  The official academic laboratory report submitted for evaluation. It provides the executive summary, methodology, tool comparison matrix, before/after scorecards, and git commit history.
+  The labo report submitted for evaluation. It provides the executive summary, methodology, tool comparison matrix, before/after scorecards, and git commit history.
 
 - **`bandit_report.txt`**  
   Final Bandit security audit report confirming **0 issues** across all severity levels (High/Medium/Low).
@@ -270,18 +270,12 @@ The `Lab-6` folder contains the dynamic testing, statement (line) coverage measu
   The consolidated test suite configured for standard `pytest -v` execution, verifying that all 30 tests pass.
 
 - **`LAB6/screenshots/`**  
-  Verification screenshots rendered matching macOS Terminal default ("Basic" white profile, Menlo monospace font, traffic light controls):
   - `initial_coverage.png`: Starter baseline execution documenting 38% line coverage and 33% branch coverage.
   - `code_coverage.png`: Code coverage milestone documenting 95% line coverage (37/39 statements).
   - `branch_coverage.png`: Branch coverage milestone documenting 100% statement and 100% branch coverage.
 
 - **`Lab6_Code_Branch_Coverage_Report_PES1UG24CS481.pdf`**  
-  Formal 5-page academic laboratory report conforming strictly to PES University guidelines (monochrome styling, NumberedCanvas running headers/footers, BVA matrices, decision tables, terminal artifacts, and signature block).
-
-- **`scripts/`**  
-  Automation and reproducibility utilities:
-  - `generate_pdf_report.py`: Programmatic ReportLab script generating the official academic PDF.
-  - `generate_terminal_screenshots.py`: Pillow-based renderer producing authentic macOS Terminal capture figures.
+     Lab Report
 
 - **`docs/Lab_6_Code&BranchCoverage_Student_Handout.docx (1).pdf`**  
   The official laboratory assignment handout specifying the problem description, requirements, and 10-mark evaluation rubric.
