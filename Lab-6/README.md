@@ -32,7 +32,7 @@ The specific objectives for this laboratory assessment are:
 2. **Analyze Initial Baseline:** Evaluate the starter test suite (`test_income_tax.py`) against `income_tax.py` and document its coverage deficits.
 3. **Achieve $\ge 90\%$ Code (Line) Coverage:** Design and implement a dedicated test suite (`CodeCoverageTest_xxxx_application.py`) that reaches at least 90% statement coverage, and capture the corresponding terminal report.
 4. **Achieve $\ge 90\%$ (and 100%) Branch Coverage:** Design and implement a comprehensive branch coverage test suite (`BranchCoverageTest_xxxx_application.py`) that evaluates every control structure to both `True` and `False`, covering all boundary conditions and exception handlers.
-5. **Comply with Deliverables & Version Control:** Ensure all terminal screenshots mimic a macOS Terminal with default color settings, maintain a clean two-commit git history, and provide an academic evaluation report.
+
 
 ---
 
