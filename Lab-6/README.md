@@ -214,11 +214,6 @@ pytest -v
 ```
 *Expected Result:* All 30 test cases pass.
 
-### Step 6: Regenerate Report and Screenshots (Optional)
-```bash
-python3 scripts/generate_terminal_screenshots.py
-python3 scripts/generate_pdf_report.py
-```
 
 ---
 
