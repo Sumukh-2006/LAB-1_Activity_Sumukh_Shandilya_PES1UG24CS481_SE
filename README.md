@@ -310,14 +310,14 @@ The `Lab-7` folder contains property-based fuzz testing, input validation vulner
   The property-based fuzz testing suite built with Hypothesis (`@given(st.text() | st.none())`). Exercises all parser functions against hundreds of randomly generated Unicode text strings, control characters, empty strings, and null inputs to systematically expose uncaught exceptions and verify contract invariance.
 
 - **`screenshots/`**  
-  High-fidelity terminal captures styled to match native macOS Terminal.app ("Basic" white profile, Menlo monospace typography, window controls):
+
   - `ss1_buggy_processor_run.png`: Baseline execution of the unhardened parser on canonical happy-path inputs.
   - `ss2_pytest_failing_buggy.png`: Hypothesis fuzz test run failing (`FFF`), exposing `AttributeError` (calling methods on `None`) and `ValueError` (empty string integer parsing and invalid tuple unpacking) alongside minimal shrunk counterexamples (`s=None`, `s=''`, `s='-:'`, `s=':'`).
   - `ss3_fixed_processor_run.png`: Execution of the defensively hardened parser showing identical functional behavior on valid inputs.
   - `ss4_hypothesis_passing_fixed.png`: Hypothesis fuzz test suite passing cleanly across all generated pseudo-random cases on the hardened module.
 
 - **`PES1UG24CS481_Sumukh_Shandilya_LAB7.pdf`**  
-  Academic laboratory report documenting the fuzzing methodology, vulnerability taxonomy (CWE-476, CWE-704, CWE-20), test execution evidence, and formal answers to the reflection questions.
+  Report documenting the fuzzing methodology, vulnerability taxonomy (CWE-476, CWE-704, CWE-20), test execution evidence, and formal answers to the reflection questions.
 
 - **`Lab_7_FuzzTesting_Student_Handout.pdf`**  
   Official laboratory assignment handout detailing the problem statement, objectives, and evaluation rubric.
