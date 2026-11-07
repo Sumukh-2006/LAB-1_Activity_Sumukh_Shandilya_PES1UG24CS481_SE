@@ -23,7 +23,7 @@ In short, the project focuses on building an audit platform that is:
 
 ## Repository Contents
 
-This repository contains the submissions for Software Engineering laboratory exercises (Lab-1 through Lab-6). Each lab develops a different aspect of software engineering, progressing from requirements engineering and agile project planning to system architecture, AI-assisted implementation, static code analysis & verification, and dynamic test coverage analysis (code & branch coverage).
+This repository contains the submissions for Software Engineering laboratory exercises (Lab-1 through Lab-7). Each lab develops a different aspect of software engineering, progressing from requirements engineering and agile project planning to system architecture, AI-assisted implementation, static code analysis & verification, dynamic test coverage analysis (code & branch coverage), and automated fuzz testing & property-based resilience verification.
 
 ```text
 .
@@ -79,24 +79,35 @@ This repository contains the submissions for Software Engineering laboratory exe
 │   ├── pylint_report.txt
 │   ├── README.md
 │   └── reflection.md
-└── Lab-6/
-    ├── docs/
-    │   ├── Lab_6_Code&BranchCoverage_Student_Handout.docx (1).pdf
-    │   └── Lab6_Code_Branch_Coverage_Report_PES1UG24CS481.pdf
-    ├── LAB6/
-    │   ├── screenshots/
-    │   │   ├── branch_coverage.png
-    │   │   ├── code_coverage.png
-    │   │   └── initial_coverage.png
-    │   ├── BranchCoverageTest_income_tax.py
-    │   ├── BranchCoverageTest_income_tax_application.py
-    │   ├── CodeCoverageTest_income_tax.py
-    │   ├── CodeCoverageTest_income_tax_application.py
-    │   ├── income_tax.py
-    │   ├── Lab6_Code_Branch_Coverage_Report_PES1UG24CS481.pdf
-    │   ├── README.md
-    │   └── test_income_tax.py
-    └── README.md
+├── Lab-6/
+│   ├── docs/
+│   │   ├── Lab_6_Code&BranchCoverage_Student_Handout.docx (1).pdf
+│   │   └── Lab6_Code_Branch_Coverage_Report_PES1UG24CS481.pdf
+│   ├── LAB6/
+│   │   ├── screenshots/
+│   │   │   ├── branch_coverage.png
+│   │   │   ├── code_coverage.png
+│   │   │   └── initial_coverage.png
+│   │   ├── BranchCoverageTest_income_tax.py
+│   │   ├── BranchCoverageTest_income_tax_application.py
+│   │   ├── CodeCoverageTest_income_tax.py
+│   │   ├── CodeCoverageTest_income_tax_application.py
+│   │   ├── income_tax.py
+│   │   ├── Lab6_Code_Branch_Coverage_Report_PES1UG24CS481.pdf
+│   │   ├── README.md
+│   │   └── test_income_tax.py
+│   └── README.md
+└── Lab-7/
+    ├── screenshots/
+    │   ├── ss1_buggy_processor_run.png
+    │   ├── ss2_pytest_failing_buggy.png
+    │   ├── ss3_fixed_processor_run.png
+    │   └── ss4_hypothesis_passing_fixed.png
+    ├── income_tax_parser.py
+    ├── Lab_7_FuzzTesting_Student_Handout.pdf
+    ├── PES1UG24CS481_Sumukh_Shandilya_LAB7.pdf
+    ├── README.md
+    └── test_income_tax_parser.py
 ```
 
 ## Lab-1 — Requirements Engineering and UML Use-Case Modelling
@@ -260,9 +271,9 @@ The `Lab-6` folder contains the dynamic testing, statement (line) coverage measu
 
 - **`LAB6/screenshots/`**  
   Verification screenshots rendered matching macOS Terminal default ("Basic" white profile, Menlo monospace font, traffic light controls):
-  - `initial_coverage_mac_terminal.png`: Starter baseline execution documenting 38% line coverage and 33% branch coverage.
-  - `code_coverage_mac_terminal.png`: Code coverage milestone documenting 95% line coverage (37/39 statements).
-  - `branch_coverage_mac_terminal.png`: Branch coverage milestone documenting 100% statement and 100% branch coverage.
+  - `initial_coverage.png`: Starter baseline execution documenting 38% line coverage and 33% branch coverage.
+  - `code_coverage.png`: Code coverage milestone documenting 95% line coverage (37/39 statements).
+  - `branch_coverage.png`: Branch coverage milestone documenting 100% statement and 100% branch coverage.
 
 - **`Lab6_Code_Branch_Coverage_Report_PES1UG24CS481.pdf`**  
   Formal 5-page academic laboratory report conforming strictly to PES University guidelines (monochrome styling, NumberedCanvas running headers/footers, BVA matrices, decision tables, terminal artifacts, and signature block).
@@ -282,9 +293,45 @@ The `Lab-6` folder contains the dynamic testing, statement (line) coverage measu
 
 Lab-6 answers the question: **How can dynamic test analysis tools (`pytest` and `coverage`) be utilized to expose the "false sense of security" inherent to statement coverage alone, and how do we design rigorous test suites using Boundary Value Analysis and Equivalence Partitioning to achieve 100% branch coverage across all execution paths?**
 
+## Lab-7 — Automated Fuzz Testing & Property-Based Verification (Income Tax Parser)
+
+The `Lab-7` folder contains property-based fuzz testing, input validation vulnerability analysis, and defensive programming hardening for an income tax parsing module (`income_tax_parser.py`) using **Hypothesis** and **pytest**.
+
+### Files & Components
+
+- **`income_tax_parser.py`**  
+  The core input parsing module implementing:
+  - `clean_pan(pan)`: PAN string formatting, whitespace removal, and uppercase conversion.
+  - `parse_amount(text)`: Extraction of integer rupee amounts from formatted strings (`Rs. 12,50,000`).
+  - `parse_tax_slab(line)`: Delimited tokenization of tax slabs formatted as `LOW-HIGH:RATE`.  
+  Hardened through defensive programming with type guards (`isinstance`), safe defaults, delimiter validation, and scoped `try...except` exception containment to prevent uncaught runtime crashes from untrusted inputs while preserving full compatibility with valid inputs.
+
+- **`test_income_tax_parser.py`**  
+  The property-based fuzz testing suite built with Hypothesis (`@given(st.text() | st.none())`). Exercises all parser functions against hundreds of randomly generated Unicode text strings, control characters, empty strings, and null inputs to systematically expose uncaught exceptions and verify contract invariance.
+
+- **`screenshots/`**  
+  High-fidelity terminal captures styled to match native macOS Terminal.app ("Basic" white profile, Menlo monospace typography, window controls):
+  - `ss1_buggy_processor_run.png`: Baseline execution of the unhardened parser on canonical happy-path inputs.
+  - `ss2_pytest_failing_buggy.png`: Hypothesis fuzz test run failing (`FFF`), exposing `AttributeError` (calling methods on `None`) and `ValueError` (empty string integer parsing and invalid tuple unpacking) alongside minimal shrunk counterexamples (`s=None`, `s=''`, `s='-:'`, `s=':'`).
+  - `ss3_fixed_processor_run.png`: Execution of the defensively hardened parser showing identical functional behavior on valid inputs.
+  - `ss4_hypothesis_passing_fixed.png`: Hypothesis fuzz test suite passing cleanly across all generated pseudo-random cases on the hardened module.
+
+- **`PES1UG24CS481_Sumukh_Shandilya_LAB7.pdf`**  
+  Academic laboratory report documenting the fuzzing methodology, vulnerability taxonomy (CWE-476, CWE-704, CWE-20), test execution evidence, and formal answers to the reflection questions.
+
+- **`Lab_7_FuzzTesting_Student_Handout.pdf`**  
+  Official laboratory assignment handout detailing the problem statement, objectives, and evaluation rubric.
+
+- **`README.md`**  
+  Folder-level documentation featuring an executive summary scorecard, screenshot walkthrough, detailed bug triage and defensive remediation, in-depth reflection answers (fuzzing vs. traditional testing, mechanics of Hypothesis shrinking, defensive programming & production security implications), and reproduction instructions.
+
+### Main focus
+
+Lab-7 answers the question: **How can property-based fuzz testing (using Hypothesis) expose latent edge cases, null dereferences, and input parsing vulnerabilities that escape traditional unit testing, and how does automated counterexample shrinking accelerate root-cause diagnosis and defensive software hardening?**
+
 ## Overall Progression
 
-The six labs form an end-to-end software engineering progression:
+The seven labs form an end-to-end software engineering progression:
 
 1. **Lab-1 — Requirements:** identifies the problem, stakeholders, system behavior, and acceptance criteria.
 2. **Lab-2 — Agile process:** shows how development work and defects can be planned, tracked, and managed using Scrum and Kanban.
@@ -292,8 +339,9 @@ The six labs form an end-to-end software engineering progression:
 4. **Lab-4 — AI-Assisted Implementation:** applies modern AI pair-programming and vibe coding to diagnose, debug, and implement functional software systems with automated validation and iterative refinement.
 5. **Lab-5 — Static Analysis & Quality Hardening:** applies automated security scanning (Bandit), PEP 8 style enforcement (Flake8), and semantic code inspection (Pylint) to eliminate vulnerabilities, code smells, and logic flaws for production-grade reliability without code execution.
 6. **Lab-6 — Dynamic Test Coverage & Branch Verification:** measures and maximizes statement and branch coverage using `coverage` and `pytest`, demonstrating the critical distinction between line and branch coverage and achieving 100% branch coverage with boundary value analysis.
+7. **Lab-7 — Fuzz Testing & Property-Based Hardening:** applies property-based fuzz testing (Hypothesis) across arbitrary input spaces (`st.text() | st.none()`) to uncover uncaught crashes, leverage automated counterexample shrinking, and implement defensive fail-safe patterns against untrusted inputs.
 
-Together, the artefacts describe software engineering across the entire lifecycle: **what the system must do, how development is organized, how architecture is structured, how implementation and debugging are accelerated through AI-assisted workflows, how software is statically audited, hardened, and verified for compliance and quality without execution, and how dynamic test suites are engineered and measured to guarantee comprehensive statement and branch coverage**.
+Together, the artefacts describe software engineering across the entire lifecycle: **what the system must do, how development is organized, how architecture is structured, how implementation and debugging are accelerated through AI-assisted workflows, how software is statically audited and hardened without execution, how dynamic test suites guarantee complete branch coverage, and how fuzz testing discovers edge-case vulnerabilities and drives robust defensive programming**.
 
 ## How to Review the Repository
 
@@ -303,7 +351,8 @@ Together, the artefacts describe software engineering across the entire lifecycl
 4. Review `Lab-4/README.md` alongside `Lab-4/BEFORE.mov` and `Lab-4/AFTER.mov` to inspect the AI-assisted debugging and feature implementation, and inspect the runnable Pygame game in `Lab-4/50_traffic-escape/`.
 5. Examine `Lab-5/README.md` and `Lab-5/Lab5_Static_Code_Analysis_Report_PES1UG24CS481.pdf` to inspect the static code analysis scorecard (0 Bandit issues, 0 Flake8 violations, 10.00/10 Pylint score), alongside `Lab-5/loan_calculator.py`, `Lab-5/issues.md`, and `Lab-5/reflection.md`.
 6. Examine `Lab-6/README.md` and `Lab-6/Lab6_Code_Branch_Coverage_Report_PES1UG24CS481.pdf` to review the dynamic test coverage scorecard (38% baseline → 95% line coverage → 100% branch coverage), test suites (`CodeCoverageTest_income_tax.py` and `BranchCoverageTest_income_tax.py`), and macOS terminal screenshots in `Lab-6/LAB6/screenshots/`.
-7. Use the folder-level `README.md` files in each `Lab-*/` directory for focused explanations of each respective submission.
+7. Examine `Lab-7/README.md` and `Lab-7/PES1UG24CS481_Sumukh_Shandilya_LAB7.pdf` to review the property-based fuzz testing evaluation with Hypothesis, terminal screenshots in `Lab-7/screenshots/`, hardened parser implementation in `Lab-7/income_tax_parser.py`, and test suite in `Lab-7/test_income_tax_parser.py`.
+8. Use the folder-level `README.md` files in each `Lab-*/` directory for focused explanations of each respective submission.
 
 ## Author
 

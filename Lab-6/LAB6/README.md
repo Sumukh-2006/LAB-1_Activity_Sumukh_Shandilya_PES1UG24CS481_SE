@@ -3,8 +3,7 @@
 **Student Name:** Sumukh Shandilya  
 **SRN:** PES1UG24CS481  
 **Course:** Software Engineering (UE23CS351AA) — Lab 6  
-**Semester / Section:** V Semester / Section 5H  
-**Department:** Department of Computer Science & Engineering, PES University  
+**Semester / Section:** V Semester, Section H   
 **Target Application:** `income_tax.py` (Repository: `L6_L7_57_income_tax`)  
 
 ---
@@ -134,7 +133,7 @@ To achieve full verification:
     ├── BranchCoverageTest_income_tax.py               # Branch coverage test suite (100% branch coverage)
     ├── BranchCoverageTest_income_tax_application.py   # Naming convention wrapper / alias
     ├── Lab6_Code_Branch_Coverage_Report_PES1UG24CS481.pdf
-    └── screenshots/                                   # macOS Terminal screenshots
+    └── screenshots/                                   
         ├── initial_coverage_mac_terminal.png          # Baseline run (38% line, 33% branch)
         ├── code_coverage_mac_terminal.png             # Code coverage milestone (95% line coverage)
         └── branch_coverage_mac_terminal.png           # Branch coverage milestone (100% branch coverage)

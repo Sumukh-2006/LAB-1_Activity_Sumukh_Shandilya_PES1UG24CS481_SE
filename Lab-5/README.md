@@ -3,7 +3,7 @@
 **Student Name:** Sumukh Shandilya  
 **SRN:** PES1UG24CS481  
 **Course:** Software Engineering (UE23CS351AA) — Lab 5 (Static Code Analysis — Loan Eligibility & EMI Calculator)
-**Institution:** PES University, Department of Computer Science & Engineering  
+ 
 
 ---
 
@@ -45,7 +45,6 @@ This repository contains the completed static code analysis laboratory assessmen
 │       └── pylint_report_after.txt                 # Final Pylint report (10.00/10)
 ├── docs/                                           # Handout and reference materials
 │   └── Lab_5_Static_Code_Analysis_Student_handout.pdf
-ator script (ReportLab)
 ```
 
 ---
@@ -56,7 +55,7 @@ ator script (ReportLab)
 2. **Issue Table:** [`issues.md`](issues.md) — Exhaustive issue table detailing rule codes, severity, root causes, affected lines, and remediation techniques.
 3. **Reflection:** [`reflection.md`](reflection.md) — Comprehensive discussion on tool differences, vulnerability prioritization, CI/CD integration, and static analysis limitations.
 4. **Before & After Reports:** Located in [`reports/`](reports/) and root (`pylint_report.txt`, `bandit_report.txt`, `flake8_report.txt`).
-5. **PDF Report:** [`Lab5_Static_Code_Analysis_Report_PES1UG24CS481.pdf`](Lab5_Static_Code_Analysis_Report_PES1UG24CS481.pdf) — Minimalist, professional academic report.
+5. **PDF Report:** [`Lab5_Static_Code_Analysis_Report_PES1UG24CS481.pdf`](Lab5_Static_Code_Analysis_Report_PES1UG24CS481.pdf) 
 6. **Git History:** 3 sequential commits aligned with each tool's remediation phase.
 
 ---
@@ -80,10 +79,6 @@ python3 -m flake8 loan_calculator.py
 python3 -m pylint loan_calculator.py
 ```
 
-### 3. Re-generate Academic PDF Report (Optional)
-```bash
-python3 scripts/generate_pdf_report.py
-```
 
 ---
 

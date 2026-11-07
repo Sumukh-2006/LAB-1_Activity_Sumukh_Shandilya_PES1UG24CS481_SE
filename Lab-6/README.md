@@ -3,8 +3,7 @@
 **Student Name:** Sumukh Shandilya  
 **SRN:** PES1UG24CS481  
 **Course:** Software Engineering (UE23CS351AA) — Lab 6  
-**Semester / Section:** V Semester / Section 5H  
-**Department:** Department of Computer Science & Engineering, PES University  
+**Semester / Section:** V Semester, Section H  
 **Target Application:** `income_tax.py` (Repository: `https://github.com/SETAPESU26/L6_L7_57_income_tax`)  
 
 ---
